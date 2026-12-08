@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir imágenes a WebP, JPG o PNG gratis</title>
+<meta name="description" content="Convierte imágenes a WebP, JPG o PNG gratis y sin subirlas a internet. Ajusta la calidad y reduce el peso de tus fotos desde el navegador.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <h1>Convertidor de imágenes: WebP, JPG y PNG</h1>
+  <p class="lead">Elige tus fotos, escoge el formato y descárgalas. Todo se hace en tu dispositivo: no se suben a ningún servidor.</p>
+
+  <div class="card">
+    <label class="drop" id="zona" for="archivo">
+      <strong>Toca para elegir imágenes</strong><br>
+      <span>o arrástralas aquí (puedes elegir varias)</span>
+      <input id="archivo" type="file" accept="image/*" multiple>
+    </label>
+
+    <div class="row">
+      <span><label for="formato">Convertir a:</label>
+        <select id="formato">
+          <option value="webp">WebP (más ligero)</option>
+          <option value="jpg">JPG</option>
+          <option value="png">PNG (sin pérdida)</option>
+        </select>
+      </span>
+      <span id="bloqueCalidad"><label for="calidad">Calidad:</label>
+        <input id="calidad" type="range" min="30" max="100" value="85">
+        <output id="calidadVal">85%</output>
+      </span>
+    </div>
+    <p class="msg" id="aviso" role="alert"></p>
+    <div id="resultados" aria-live="polite"></div>
+    <div class="row">
+      <button type="button" class="sec" id="limpiar" hidden>Limpiar lista</button>
+    </div>
+  </div>
+
+  <h2>Cómo usarlo</h2>
+  <ol>
+    <li>Elige una o varias imágenes de tu dispositivo.</li>
+    <li>Selecciona el formato de salida y, si quieres, la calidad.</li>
+    <li>Descarga cada archivo convertido con su botón.</li>
+  </ol>
+
+  <h2>Preguntas frecuentes</h2>
+  <details>
+    <summary>¿Mis imágenes se suben a internet?</summary>
+    <p>No. La conversión ocurre dentro de tu navegador, así que tus archivos no salen de tu dispositivo.</p>
+  </details>
+  <details>
+    <summary>¿Qué formato me conviene?</summary>
+    <p>WebP suele pesar menos y es ideal para páginas web. JPG es el más compatible para fotos. PNG conserva la transparencia y no pierde calidad, pero pesa más.</p>
+  </details>
+  <details>
+    <summary>¿Por qué mi PNG transparente tiene fondo blanco en JPG?</summary>
+    <p>JPG no admite transparencia, así que se rellena con blanco. Usa WebP o PNG si necesitas conservarla.</p>
+  </details>
+  <details>
+    <summary>¿Acepta fotos HEIC del iPhone?</summary>
+    <p>Depende de tu navegador. Safari suele abrirlas; otros navegadores pueden no hacerlo y te mostrarán un aviso.</p>
+  </details>
+  <details>
+    <summary>¿Hay límite de tamaño?</summary>
+    <p>No hay un límite fijo, pero las imágenes muy grandes pueden tardar o fallar en dispositivos con poca memoria.</p>
+  </details>
+</main>
+<footer id="site-footer"></footer>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="imagen.js"></script>
+</body>
+</html>
