@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir imágenes a PDF gratis, sin subirlas</title>
+<meta name="description" content="Junta varias imágenes en un solo PDF gratis. Ordena las páginas, elige el tamaño y descarga el archivo sin subir tus fotos a internet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <h1>Convertidor de imágenes a PDF</h1>
+  <p class="lead">Elige tus fotos, ordénalas y descarga un solo PDF. Todo se hace en tu dispositivo: no se suben a ningún servidor.</p>
+
+  <div class="card">
+    <label class="drop" id="zona" for="archivo">
+      <strong>Toca para elegir imágenes</strong><br>
+      <span>o arrástralas aquí (puedes elegir varias)</span>
+      <input id="archivo" type="file" accept="image/*" multiple>
+    </label>
+
+    <div id="lista" aria-live="polite"></div>
+
+    <div class="row">
+      <span><label for="tamano">Tamaño de página:</label>
+        <select id="tamano">
+          <option value="a4">A4</option>
+          <option value="carta">Carta</option>
+          <option value="imagen">Igual a la imagen</option>
+        </select>
+      </span>
+      <span><label for="margen">Márgenes:</label>
+        <select id="margen">
+          <option value="0">Sin margen</option>
+          <option value="28" selected>Normales</option>
+          <option value="57">Amplios</option>
+        </select>
+      </span>
+      <span><label for="calidad">Calidad:</label>
+        <input id="calidad" type="range" min="40" max="100" value="85">
+        <output id="calidadVal">85%</output>
+      </span>
+    </div>
+    <p class="msg" id="aviso" role="alert"></p>
+    <div class="row">
+      <button type="button" id="crear" disabled>Crear PDF</button>
+      <button type="button" class="sec" id="limpiar" hidden>Limpiar lista</button>
+    </div>
+    <div id="resultado" aria-live="polite"></div>
+  </div>
+
+  <h2>Cómo usarlo</h2>
+  <ol>
+    <li>Elige una o varias imágenes de tu dispositivo.</li>
+    <li>Con las flechas ↑ ↓ ordena las páginas como las quieres en el PDF.</li>
+    <li>Escoge el tamaño de página y toca «Crear PDF». Luego descárgalo.</li>
+  </ol>
+
+  <h2>Preguntas frecuentes</h2>
+  <details>
+    <summary>¿Mis imágenes se suben a internet?</summary>
+    <p>No. El PDF se crea dentro de tu navegador, así que tus archivos no salen de tu dispositivo.</p>
+  </details>
+  <details>
+    <summary>¿Cuántas imágenes puedo juntar?</summary>
+    <p>No hay un límite fijo. Si eliges muchas fotos grandes, el celular puede tardar o quedarse sin memoria; en ese caso, baja la calidad o hazlo en partes.</p>
+  </details>
+  <details>
+    <summary>¿Qué significa «Igual a la imagen»?</summary>
+    <p>Cada página toma las proporciones de su foto, sin bordes blancos. Con A4 o Carta, la imagen se ajusta a la hoja sin deformarse y la página se gira sola si la foto es horizontal.</p>
+  </details>
+  <details>
+    <summary>¿Se conserva la transparencia de un PNG?</summary>
+    <p>No. Las imágenes se guardan en el PDF como JPG, así que las zonas transparentes salen con fondo blanco.</p>
+  </details>
+  <details>
+    <summary>¿Acepta fotos HEIC del iPhone?</summary>
+    <p>Depende de tu navegador. Safari suele abrirlas; otros navegadores pueden no hacerlo y te mostrarán un aviso.</p>
+  </details>
+</main>
+<footer id="site-footer"></footer>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="pdf.js"></script>
+</body>
+</html>

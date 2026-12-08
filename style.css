@@ -74,3 +74,29 @@ details { margin: 8px 0; }
 summary { cursor: pointer; font-weight: 600; }
 footer { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--muted); font-size: .9rem; }
 footer p { margin: 0 0 6px; }
+
+/* ===== Menú desplegable de herramientas ===== */
+.dd { position: relative; display: inline-block; margin-left: 14px; }
+button.ddbtn {
+  background: none; border: 0; padding: 0; font-weight: 400; font-size: .95rem;
+  color: var(--muted); border-radius: 0;
+}
+button.ddbtn:hover, button.ddbtn[aria-expanded="true"], button.ddbtn[aria-current="page"] { color: var(--accent); }
+.ddmenu {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; min-width: 230px;
+  max-width: calc(100vw - 32px); padding: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.ddmenu[hidden] { display: none; }
+nav .ddmenu a { display: block; margin: 0; padding: 8px 10px; border-radius: 6px; }
+nav .ddmenu a:hover { background: var(--bg); }
+
+/* ===== Lista de imágenes (PDF) ===== */
+.item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+.item .name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .acc { display: flex; gap: 6px; flex: none; }
+button.mini { padding: 4px 9px; background: transparent; color: var(--accent); }
+button.mini:disabled { opacity: .35; cursor: default; }

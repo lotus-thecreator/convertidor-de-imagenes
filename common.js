@@ -2,6 +2,13 @@
   var S = window.SITE || {};
   var path = location.pathname.split("/").pop() || "index.html";
 
+  // ===== MENÚ DE HERRAMIENTAS: para agregar una, añade una línea aquí =====
+  var TOOLS = [
+    { href: "index.html", text: "Todas las herramientas" },
+    { href: "imagen.html", text: "Convertidor de imágenes" },
+    { href: "pdf.html", text: "Imágenes a PDF" }
+  ];
+
   function link(href, text) {
     var cur = path === href || (href === "index.html" && path === "") ? ' aria-current="page"' : "";
     return '<a href="' + href + '"' + cur + ">" + text + "</a>";
@@ -9,13 +16,26 @@
 
   var header = document.getElementById("site-header");
   if (header) {
+    var enHerramienta = TOOLS.some(function (t) { return t.href !== "index.html" && t.href === path; });
     header.innerHTML =
       '<div class="wrap bar"><a class="brand" href="index.html">' + S.name + "</a>" +
       '<nav aria-label="Principal">' +
-      link("index.html", "Herramientas") +
+      '<div class="dd">' +
+      '<button type="button" class="ddbtn" id="ddbtn" aria-haspopup="true" aria-expanded="false" aria-controls="ddmenu"' +
+      (enHerramienta ? ' aria-current="page"' : "") + ">Herramientas ▾</button>" +
+      '<div class="ddmenu" id="ddmenu" hidden>' +
+      TOOLS.map(function (t) { return link(t.href, t.text); }).join("") +
+      "</div></div>" +
       link("acerca.html", "Acerca de") +
       link("privacidad.html", "Privacidad") +
       "</nav></div>";
+
+    var btn = document.getElementById("ddbtn");
+    var menu = document.getElementById("ddmenu");
+    var abrir = function (v) { menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); };
+    btn.addEventListener("click", function (e) { e.stopPropagation(); abrir(menu.hidden); });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) abrir(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { abrir(false); btn.focus(); } });
   }
 
   var footer = document.getElementById("site-footer");
